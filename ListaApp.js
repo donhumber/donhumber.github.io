@@ -9,34 +9,29 @@ async function cargarRegalos() {
         const datos = await respuesta.json();
 
         let html = "";
+        datos.forEach(item => {
 
-        datos.forEach(regalo => {
-
-            const reservado =
-                regalo.estado == 1;
+            const ocupado = item.estado == 1;
 
             html += `
-            <tr class="${reservado ? 'ocupado' : ''}">
+            <tr class="${ocupado ? 'ocupado' : ''}">
 
                 <td>
-                    <div class="regalar">
 
-                        <input
-                            class="check"
-                            type="checkbox"
-                            disabled
-                            ${reservado ? 'checked' : ''}
-                        >
+                    ${
+                        ocupado
+                        ? `<span class="estado-ocupado">✅ Ocupado</span>`
+                        : `<button
+                                class="btn-regalar"
+                                onclick="regalar(${item.id})">
+                                🎁 Regalar
+                        </button>`
+                    }
 
-                        🎁 Regalar
-
-                    </div>
                 </td>
 
-                <td class="${reservado ? 'reservado' : ''}">
-
-                    ${regalo.regalo}
-
+                <td class="${ocupado ? 'regalo-ocupado' : ''}">
+                    ${item.regalo}
                 </td>
 
             </tr>

@@ -73,3 +73,23 @@ td{
 .ocupado{
     opacity:.6;
 }
+.btn-regalar{
+
+    background:#b1004f;
+    color:white;
+
+    border:none;
+
+    padding:6px 16px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    font-size:15px;
+}
+
+.btn-regalar:hover{
+
+    background:#8e003f;
+}
