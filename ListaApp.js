@@ -54,39 +54,26 @@ async function actualizarEstado(
     id,
     accion
 ) {
-
     const respuesta =
         await fetch(API_URL, {
-
             method: "POST",
-
             headers: {
                 "Content-Type":
                     "application/json"
             },
-
             body: JSON.stringify({
-
                 accion,
-
                 id,
-
                 cliente:
                     obtenerClienteId()
-
             })
-
         });
-
     if (!respuesta.ok) {
-
         throw new Error(
             "No fue posible actualizar el regalo"
         );
     }
-
     return await respuesta.json();
-
 }
 
 /********************************************************
@@ -94,18 +81,15 @@ async function actualizarEstado(
  ********************************************************/
 
 function puedeCancelar(item) {
-
     if (item.estado != 1) {
         return false;
     }
-
     if (
         item.cliente !==
         obtenerClienteId()
     ) {
         return false;
     }
-
     return (
         item.fecha ===
         fechaActual()
@@ -115,7 +99,6 @@ function puedeCancelar(item) {
 /********************************************************
  * UI
  ********************************************************/
-
 function crearBoton(item) {
 
     const boton =
