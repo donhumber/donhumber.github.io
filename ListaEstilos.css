@@ -114,3 +114,19 @@ td{
 
     font-size:15px;
 }
+
+.btn-ocupado{
+
+    background:#6b6166;
+    color:white;
+
+    border:none;
+
+    padding:6px 16px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    font-size:15px;
+}
