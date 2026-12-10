@@ -1,98 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Regalos</title>
 
-<meta charset="UTF-8">
-
-<style>
-
-body{
-    font-family:Arial;
-    background:#ffe5ef;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-th{
-    background:#f5b2c7;
-}
-
-td,th{
-    border:1px solid #999;
-    padding:10px;
-}
-
-</style>
-
+    <link rel="stylesheet" href="ListaEstilos.css">
 </head>
 
 <body>
 
-<h1>Lista de Regalos1</h1>
+    <div class="contenedor">
 
-<table>
+        <img src="ListaCabecera.jpg" class="cabecera">
 
-<thead>
-<tr>
-  <th>Estado</th>
-  <th>Regalo</th>
-</tr>
-</thead>
+        <table>
 
-<tbody id="tabla">
-</tbody>
+            <thead>
+                <tr>
+                    <th class="colEstado">Estado</th>
+                    <th>Regalo</th>
+                </tr>
+            </thead>
 
-</table>
+            <tbody id="tablaRegalos">
 
-<script>
+            </tbody>
 
-let API = "https://script.google.com/macros/s/";
-API = API + "AKfycbyq9uI19A6tTh9qC9HbKyBzxnBuYF0r0M9Pd82BUX_FZyWubXL7w2LWMbP5xaFiGM9u";
-API = API + "/exec"
-async function cargar(){
+        </table>
 
-  const respuesta =
-      await fetch(API);
+    </div>
 
-  const datos =
-      await respuesta.json();
-
-  let html='';
-
-  datos.forEach(item=>{
-
-      html += `
-      <tr>
-
-        <td>
-
-          ${
-            item.estado==="Disponible"
-             ? "🎁 Disponible"
-             : "✅ Reservado"
-          }
-
-        </td>
-
-        <td>${item.regalo}</td>
-
-      </tr>
-      `;
-
-  });
-
-  document.getElementById('tabla')
-      .innerHTML = html;
-
-}
-
-cargar();
-
-</script>
+    <script src="ListaApp.js"></script>
 
 </body>
 
