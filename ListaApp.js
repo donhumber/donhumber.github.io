@@ -54,6 +54,11 @@ async function actualizarEstado(
     id,
     accion
 ) {
+
+    console.log(
+        "Enviando",
+        { id, accion }
+    );
     const respuesta =
         await fetch(API_URL, {
             method: "POST",
@@ -68,11 +73,19 @@ async function actualizarEstado(
                     obtenerClienteId()
             })
         });
+    console.log(
+        "Status:",
+        respuesta.status
+    );
     if (!respuesta.ok) {
         throw new Error(
             "No fue posible actualizar el regalo"
         );
     }
+    console.log(
+        "Respuesta:",
+        texto
+    );
     return await respuesta.json();
 }
 
