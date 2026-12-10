@@ -93,3 +93,8 @@ td{
 
     background:#8e003f;
 }
+.regalo-ocupado{
+    text-decoration: line-through;
+    color: #777;
+    opacity: 0.8;
+}
