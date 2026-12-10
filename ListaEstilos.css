@@ -284,3 +284,57 @@ td{
     }
 
 }
+.mensaje-baby{
+
+    position:relative;
+
+    margin:30px auto;
+
+    padding:35px;
+
+    max-width:1000px;
+
+    background:
+        rgba(255,255,255,0.35);
+
+    border-radius:25px;
+
+    backdrop-filter:blur(8px);
+
+    text-align:center;
+
+    color:#5e0030;
+
+    overflow:hidden;
+}
+
+.mensaje-baby h2{
+
+    margin-top:0;
+
+    font-size:3rem;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-style:italic;
+}
+
+.mensaje-baby p{
+
+    font-size:1.6rem;
+
+    line-height:1.5;
+
+    margin:30px 0;
+}
+
+.mensaje-baby h3{
+
+    font-size:2.8rem;
+
+    font-style:italic;
+
+    margin-bottom:0;
+}
