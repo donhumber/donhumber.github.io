@@ -271,9 +271,14 @@ td{
 
     position:relative;
 
+    width:100%;
+
     max-width:1000px;
 
+    box-sizing:border-box;
+
     margin:30px auto;
+
     padding:35px;
 
     overflow:hidden;
