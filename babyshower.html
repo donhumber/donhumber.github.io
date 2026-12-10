@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Lista de Regalos</title>
+
+<style>
+body{
+    margin:0;
+    background:#f8dce7;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.contenedor{
+    max-width:900px;
+    margin:auto;
+    background:white;
+}
+
+.banner img{
+    width:100%;
+    display:block;
+}
+
+.tabla-regalos{
+    width:100%;
+    border-collapse:collapse;
+    font-size:20px;
+}
+
+.tabla-regalos th{
+    background:#e9b6c5;
+    color:#6b0033;
+    padding:10px;
+    border:1px solid #8d6e76;
+}
+
+.tabla-regalos td{
+    padding:10px;
+    border:1px solid #8d6e76;
+    background:#f1c8d3;
+}
+
+.estado{
+    text-align:center;
+    width:220px;
+}
+
+.regalo{
+    width:auto;
+}
+
+.btn-guardar{
+    margin:20px;
+    padding:10px 30px;
+    font-size:18px;
+    cursor:pointer;
+    background:#d96a92;
+    border:none;
+    color:white;
+    border-radius:8px;
+}
+
+.btn-guardar:hover{
+    background:#c2527d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="banner">
+        <img src="banner.jpg" alt="Lista de regalos">
+    </div>
+
+    <table class="tabla-regalos">
+        <thead>
+            <tr>
+                <th>Estado</th>
+                <th>Regalo</th>
+            </tr>
+        </thead>
+        <tbody id="tablaRegalos"></tbody>
+    </table>
+
+    <div style="text-align:center;">
+        <button class="btn-guardar" onclick="guardarCambios()">
+            Guardar Selección
+        </button>
+    </div>
+
+</div>
+
+<script>
+
+// ACCESS TOKEN obtenido mediante MSAL
+const accessToken = "TOKEN_AQUI";
+
+// ruta dentro de OneDrive
+const archivoCSV = "lista.csv";
+
+let datos = [];
+
+async function cargarCSV(){
+
+    const url =
+    `https://graph.microsoft.com/v1.0/me/drive/root:/${archivoCSV}:/content`;
+
+    const respuesta = await fetch(url,{
+        headers:{
+            Authorization:`Bearer ${accessToken}`
+        }
+    });
+
+    const texto = await respuesta.text();
+
+    const filas = texto.trim().split('\n');
+
+    datos = filas.slice(1).map(fila=>{
+
+        const partes = fila.split(',');
+
+        return {
+            estado: partes[0],
+            regalo: partes[1]
+        };
+
+    });
+
+    pintarTabla();
+}
+
+function pintarTabla(){
+
+    const tbody =
+        document.getElementById('tablaRegalos');
+
+    tbody.innerHTML = '';
+
+    datos.forEach((item,indice)=>{
+
+        tbody.innerHTML += `
+        <tr>
+            <td class="estado">
+                <input
+                    type="checkbox"
+                    ${item.estado==="1" ? "checked" : ""}
+                    onchange="cambiarEstado(${indice},this.checked)">
+                🎁 Regalar
+            </td>
+
+            <td class="regalo">
+                ${item.regalo}
+            </td>
+        </tr>`;
+    });
+
+}
+
+function cambiarEstado(indice,valor){
+
+    datos[indice].estado =
+        valor ? "1" : "0";
+
+}
+
+async function guardarCambios(){
+
+    let csv = "Estado,Regalo\n";
+
+    datos.forEach(item=>{
+
+        csv +=
+        `${item.estado},${item.regalo}\n`;
+
+    });
+
+    const url =
+    `https://graph.microsoft.com/v1.0/me/drive/root:/${archivoCSV}:/content`;
+
+    await fetch(url,{
+        method:'PUT',
+        headers:{
+            Authorization:`Bearer ${accessToken}`,
+            'Content-Type':'text/csv'
+        },
+        body:csv
+    });
+
+    alert('Cambios guardados');
+}
+
+cargarCSV();
+
+</script>
+
+</body>
+</html>
