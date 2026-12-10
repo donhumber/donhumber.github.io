@@ -49,44 +49,48 @@ async function obtenerRegalos() {
 
     return await respuesta.json();
 }
-
 async function actualizarEstado(
     id,
     accion
 ) {
 
-    console.log(
-        "Enviando",
-        { id, accion }
+    const params =
+        new URLSearchParams();
+
+    params.append(
+        "id",
+        id
     );
+
+    params.append(
+        "accion",
+        accion
+    );
+
+    params.append(
+        "cliente",
+        obtenerClienteId()
+    );
+
     const respuesta =
-        await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type":
-                    "application/json"
-            },
-            body: JSON.stringify({
-                accion,
-                id,
-                cliente:
-                    obtenerClienteId()
-            })
-        });
-    console.log(
-        "Status:",
-        respuesta.status
-    );
-    if (!respuesta.ok) {
-        throw new Error(
-            "No fue posible actualizar el regalo"
+        await fetch(
+            API_URL,
+            {
+                method: "POST",
+                body: params
+            }
         );
+
+    if (!respuesta.ok) {
+
+        throw new Error(
+            `Error HTTP ${respuesta.status}`
+        );
+
     }
-    console.log(
-        "Respuesta:",
-        texto
-    );
+
     return await respuesta.json();
+
 }
 
 /********************************************************
