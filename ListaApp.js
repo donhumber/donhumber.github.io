@@ -11,7 +11,8 @@ async function regalar(id){
     await fetch(APIUrl,{
         method:"POST",
         body:JSON.stringify({
-            id:id
+            id:id,
+            estado:1
         })
     });
 
