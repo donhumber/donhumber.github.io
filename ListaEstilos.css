@@ -271,9 +271,7 @@ td{
 
     position:relative;
 
-    width:100%;
-
-    max-width:1000px;
+    width:min(100%,1000px);
 
     box-sizing:border-box;
 
@@ -292,7 +290,6 @@ td{
     background:
         rgba(255,255,255,.10);
 }
-
 .mensaje-baby h2{
 
     margin-top:0;
