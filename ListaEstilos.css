@@ -163,22 +163,14 @@ td{
 ================================ */
 .cloud{
 
-    position:absolute;
-
-    background:
-        rgba(255,255,255,.90);
+    background:white;
 
     border-radius:100px;
 
-    filter:
-        drop-shadow(
-            0 0 8px rgba(255,255,255,.7)
-        );
+    border:2px solid #ffd1e4;
 
-    border:
-        2px solid rgba(255,255,255,.95);
-
-    opacity:.9;
+    box-shadow:
+        0 0 12px rgba(255,255,255,.8);
 }
 .cloud::before,
 .cloud::after{
@@ -187,7 +179,11 @@ td{
 
     position:absolute;
 
-    background:white;
+    background:
+        rgba(255,255,255,.90);
+
+    border:
+        2px solid rgba(255,255,255,.95);
 
     border-radius:50%;
 }
