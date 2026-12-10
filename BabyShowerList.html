@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#ffe5ef;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#f5b2c7;
+}
+
+td,th{
+    border:1px solid #999;
+    padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Lista de Regalos</h1>
+
+<table>
+
+<thead>
+<tr>
+  <th>Estado</th>
+  <th>Regalo</th>
+</tr>
+</thead>
+
+<tbody id="tabla">
+</tbody>
+
+</table>
+
+<script>
+
+const API =
+"https://script.google.com/macros/s/AKfycbxP9RoYqErz-GPjGB653k-VgJdwfkKVkKoQvePfmrZ7wiEkJZVbREA6bMHPAtdqJVQF/exec";
+
+async function cargar(){
+
+  const respuesta =
+      await fetch(API);
+
+  const datos =
+      await respuesta.json();
+
+  let html='';
+
+  datos.forEach(item=>{
+
+      html += `
+      <tr>
+
+        <td>
+
+          ${
+            item.estado==="Disponible"
+             ? "🎁 Disponible"
+             : "✅ Reservado"
+          }
+
+        </td>
+
+        <td>${item.regalo}</td>
+
+      </tr>
+      `;
+
+  });
+
+  document.getElementById('tabla')
+      .innerHTML = html;
+
+}
+
+cargar();
+
+</script>
+
+</body>
+
+</html>
