@@ -1,17 +1,24 @@
-const API_ID = "AKfycbyq9uI19A6tTh9qC9HbKyBzxnBuYF0r0M9Pd82BUX_FZyWubXL7w2LWMbP5xaFiGM9u";
-const API_URL = `https://script.google.com/macros/s/${API_ID}/exec`;
+const API_ID =
+    "AKfycbyq9uI19A6tTh9qC9HbKyBzxnBuYF0r0M9Pd82BUX_FZyWubXL7w2LWMbP5xaFiGM9u";
 
+const API_URL =
+    `https://script.google.com/macros/s/${API_ID}/exec`;
 
+const CLIENTE_ID =
+    obtenerClienteId();
 
+let tablaRegalos;
 
-/********************************************************
- * CLIENTE
- ********************************************************/
+/* =======================================================
+   CLIENTE
+======================================================= */
 
 function obtenerClienteId() {
 
     let clienteId =
-        localStorage.getItem("clienteId");
+        localStorage.getItem(
+            "clienteId"
+        );
 
     if (!clienteId) {
 
@@ -27,16 +34,9 @@ function obtenerClienteId() {
     return clienteId;
 }
 
-function fechaActual() {
-
-    return new Date()
-        .toISOString()
-        .split("T")[0];
-}
-
-/********************************************************
- * API
- ********************************************************/
+/* =======================================================
+   API
+======================================================= */
 
 async function obtenerRegalos() {
 
@@ -46,41 +46,35 @@ async function obtenerRegalos() {
     if (!respuesta.ok) {
 
         throw new Error(
-            "No fue posible obtener la lista"
+            "No fue posible cargar los regalos"
         );
     }
 
-    return await respuesta.json();
+    return respuesta.json();
 }
+
 async function actualizarEstado(
     id,
     accion
 ) {
 
-    const params =
-        new URLSearchParams();
+    const parametros =
+        new URLSearchParams({
 
-    params.append(
-        "id",
-        id
-    );
+            id,
 
-    params.append(
-        "accion",
-        accion
-    );
+            accion,
 
-    params.append(
-        "cliente",
-        obtenerClienteId()
-    );
+            cliente: CLIENTE_ID
+
+        });
 
     const respuesta =
         await fetch(
             API_URL,
             {
-                method: "POST",
-                body: params
+                method:"POST",
+                body:parametros
             }
         );
 
@@ -89,44 +83,126 @@ async function actualizarEstado(
         throw new Error(
             `Error HTTP ${respuesta.status}`
         );
-
     }
 
-    return await respuesta.json();
-
+    return respuesta.json();
 }
 
-/********************************************************
- * REGLAS
- ********************************************************/
+/* =======================================================
+   REGLAS
+======================================================= */
 
-function puedeCancelar(item) {
-    if (item.estado != 1) {
+function puedeCancelar(
+    item
+) {
+
+    if (item.estado !== 1) {
+
         return false;
     }
+
     if (
         item.cliente !==
-        obtenerClienteId()
+        CLIENTE_ID
     ) {
+
         return false;
     }
-    return (
-        item.fecha ===
-        fechaActual()
-    );
+
+    const hoy =
+        new Date()
+            .toISOString()
+            .slice(0,10);
+
+    return item.fecha === hoy;
 }
 
-/********************************************************
- * UI
- ********************************************************/
-function crearBoton(item) {
+/* =======================================================
+   EVENTOS
+======================================================= */
+
+async function reservar(
+    item
+) {
+
+    if (
+        !confirm(
+            "¿Deseas elegir este regalo?"
+        )
+    ) {
+        return;
+    }
+
+    try {
+
+        await actualizarEstado(
+            item.id,
+            "reservar"
+        );
+
+        await cargarRegalos();
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        alert(
+            "No fue posible reservar el regalo."
+        );
+    }
+
+}
+
+async function cancelar(
+    item
+) {
+
+    if (
+        !confirm(
+            "¿Deseas cancelar este regalo?"
+        )
+    ) {
+        return;
+    }
+
+    try {
+
+        await actualizarEstado(
+            item.id,
+            "cancelar"
+        );
+
+        await cargarRegalos();
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        alert(
+            "No fue posible cancelar la reserva."
+        );
+    }
+
+}
+
+/* =======================================================
+   UI
+======================================================= */
+
+function crearBoton(
+    item
+) {
 
     const boton =
         document.createElement(
             "button"
         );
 
-    if (puedeCancelar(item)) {
+    if (
+        puedeCancelar(item)
+    ) {
 
         boton.className =
             "btn-cancelar";
@@ -136,29 +212,15 @@ function crearBoton(item) {
 
         boton.addEventListener(
             "click",
-            async () => {
-
-                if (
-                    !confirm(
-                        "¿Deseas cancelar este regalo?"
-                    )
-                ) {
-                    return;
-                }
-
-                await actualizarEstado(
-                    item.id,
-                    "cancelar"
-                );
-
-                await cargarRegalos();
-            }
+            () => cancelar(item)
         );
 
         return boton;
     }
 
-    if (item.estado == 1) {
+    if (
+        item.estado === 1
+    ) {
 
         boton.className =
             "btn-ocupado";
@@ -179,69 +241,59 @@ function crearBoton(item) {
 
     boton.addEventListener(
         "click",
-        async () => {
-
-            if (
-                !confirm(
-                    "¿Deseas elegir este regalo?"
-                )
-            ) {
-                return;
-            }
-
-            await actualizarEstado(
-                item.id,
-                "reservar"
-            );
-
-            await cargarRegalos();
-        }
+        () => reservar(item)
     );
 
     return boton;
 }
 
-function crearFila(item) {
+function crearFila(
+    item
+) {
 
     const fila =
         document.createElement(
             "tr"
         );
 
-    if (item.estado == 1) {
+    if (
+        item.estado === 1
+    ) {
 
         fila.classList.add(
             "ocupado"
         );
     }
 
-    const tdEstado =
+    const celdaEstado =
         document.createElement(
             "td"
         );
 
-    const tdRegalo =
+    const celdaRegalo =
         document.createElement(
             "td"
         );
 
-    tdEstado.appendChild(
+    celdaEstado.appendChild(
         crearBoton(item)
     );
 
-    tdRegalo.textContent =
+    celdaRegalo.textContent =
         item.regalo;
 
-    if (item.estado == 1) {
+    if (
+        item.estado === 1
+    ) {
 
-        tdRegalo.classList.add(
+        celdaRegalo.classList.add(
             "regalo-ocupado"
         );
     }
 
     fila.append(
-        tdEstado,
-        tdRegalo
+        celdaEstado,
+        celdaRegalo
     );
 
     return fila;
@@ -251,17 +303,12 @@ function renderizarTabla(
     regalos
 ) {
 
-    const tbody =
-        document.getElementById(
-            "tablaRegalos"
-        );
-
-    tbody.replaceChildren();
+    tablaRegalos.replaceChildren();
 
     regalos.forEach(
         regalo => {
 
-            tbody.appendChild(
+            tablaRegalos.appendChild(
                 crearFila(
                     regalo
                 )
@@ -269,19 +316,13 @@ function renderizarTabla(
 
         }
     );
-
 }
 
-/********************************************************
- * CARGA
- ********************************************************/
+/* =======================================================
+   CARGA
+======================================================= */
 
 async function cargarRegalos() {
-
-    const tbody =
-        document.getElementById(
-            "tablaRegalos"
-        );
 
     try {
 
@@ -292,14 +333,13 @@ async function cargarRegalos() {
             regalos
         );
     }
-
-    catch (error) {
+    catch(error){
 
         console.error(
             error
         );
 
-        tbody.replaceChildren();
+        tablaRegalos.replaceChildren();
 
         const fila =
             document.createElement(
@@ -320,58 +360,72 @@ async function cargarRegalos() {
             celda
         );
 
-        tbody.appendChild(
+        tablaRegalos.appendChild(
             fila
         );
-
     }
-
 }
 
-/********************************************************
- * INICIO
- ********************************************************/
+/* =======================================================
+   FONDO
+======================================================= */
 
-document.addEventListener(
-    "DOMContentLoaded",
-    cargarRegalos
-);
+function crearEstrellas() {
 
-crearEstrellas();
-
-function crearEstrellas(){
-
-    const sky =
+    const contenedor =
         document.getElementById(
             "stars"
         );
 
-    for(let i=0;i<30;i++){
+    for (
+        let i = 0;
+        i < 30;
+        i++
+    ) {
 
-        const star =
+        const estrella =
             document.createElement(
                 "div"
             );
 
-        star.className =
+        estrella.className =
             "star";
 
-        star.textContent =
+        estrella.textContent =
             "⭐";
 
-        star.style.left =
-            Math.random()*100 + "%";
+        estrella.style.left =
+            `${Math.random() * 100}%`;
 
-        star.style.top =
-            Math.random()*100 + "%";
+        estrella.style.top =
+            `${Math.random() * 100}%`;
 
-        star.style.animationDelay =
-            Math.random()*3 + "s";
+        estrella.style.animationDelay =
+            `${Math.random() * 3}s`;
 
-        sky.appendChild(
-            star
+        contenedor.appendChild(
+            estrella
         );
-
     }
 
 }
+
+/* =======================================================
+   INICIO
+======================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        tablaRegalos =
+            document.getElementById(
+                "tablaRegalos"
+            );
+
+        crearEstrellas();
+
+        cargarRegalos();
+
+    }
+);

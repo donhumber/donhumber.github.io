@@ -1,6 +1,15 @@
+/* ===============================
+   GENERAL
+================================ */
+
 body{
     margin:0;
-    font-family:Arial, Helvetica, sans-serif;
+    overflow-x:hidden;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
 
     background:
         linear-gradient(
@@ -9,40 +18,36 @@ body{
             #ffeaf3 50%,
             #e5f0ff 100%
         );
-
-    overflow-x:hidden;
 }
 
-#sky{
+.contenedor{
+    position:relative;
+    z-index:10;
+}
 
-    position:fixed;
-
-    top:0;
-    left:0;
-
+.cabecera{
+    display:block;
     width:100%;
-    height:100%;
+}
 
-    pointer-events:none;
+/* ===============================
+   FONDO
+================================ */
+
+#sky{
+    position:fixed;
+    inset:0;
 
     z-index:0;
 
     overflow:hidden;
+
+    pointer-events:none;
 }
 
-.contenedor{
-
-    position:relative;
-
-    z-index:10;
-}
-
-
-
-.cabecera{
-    width:100%;
-    display:block;
-}
+/* ===============================
+   TABLA
+================================ */
 
 table{
     width:100%;
@@ -50,12 +55,17 @@ table{
 }
 
 thead th{
+
+    padding:8px;
+
     background:#efbeca;
+
+    border:1px solid #6d4b55;
+
     color:#77003a;
+
     font-size:20px;
     font-weight:bold;
-    padding:8px;
-    border:1px solid #6d4b55;
 }
 
 tbody tr:nth-child(odd){
@@ -67,98 +77,81 @@ tbody tr:nth-child(even){
 }
 
 td{
-    border:1px solid #6d4b55;
+
     padding:8px;
-    font-size:16px;
+
+    border:1px solid #6d4b55;
+
     color:#4b0027;
+
+    font-size:16px;
 }
 
 .colEstado{
-    width:160px;
-}
-
-.regalar{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
-.check{
-    width:18px;
-    height:18px;
-    cursor:pointer;
-}
-
-.icono{
-    font-size:18px;
-}
-
-.reservado{
-    color:#888;
-    text-decoration:line-through;
+    width:180px;
 }
 
 .ocupado{
     opacity:.6;
 }
-.btn-regalar{
 
-    background:#b1004f;
-    color:white;
+.regalo-ocupado{
+
+    color:#777;
+
+    opacity:.8;
+
+    text-decoration:line-through;
+}
+
+/* ===============================
+   BOTONES
+================================ */
+
+.btn-regalar,
+.btn-cancelar,
+.btn-ocupado{
 
     border:none;
 
-    padding:6px 16px;
-
     border-radius:20px;
 
-    cursor:pointer;
+    padding:6px 16px;
+
+    color:white;
 
     font-size:15px;
+}
+
+.btn-regalar{
+
+    background:#b1004f;
+
+    cursor:pointer;
 }
 
 .btn-regalar:hover{
 
     background:#8e003f;
 }
-.regalo-ocupado{
-    text-decoration: line-through;
-    color: #777;
-    opacity: 0.8;
-}
 
 .btn-cancelar{
 
     background:#1d1b1c;
-    color:white;
-
-    border:none;
-
-    padding:6px 16px;
-
-    border-radius:20px;
 
     cursor:pointer;
-
-    font-size:15px;
 }
 
 .btn-ocupado{
 
     background:#6b6166;
-    color:white;
 
-    border:none;
-
-    padding:6px 16px;
-
-    border-radius:20px;
-
-    cursor:pointer;
-
-    font-size:15px;
+    cursor:not-allowed;
 }
 
+/* ===============================
+   NUBES
+================================ */
 
 .cloud{
 
@@ -166,12 +159,11 @@ td{
 
     background:white;
 
-    opacity:0.45;
+    opacity:.45;
 
     border-radius:100px;
 
     filter:blur(2px);
-
 }
 
 .cloud::before,
@@ -188,30 +180,28 @@ td{
 
 .cloud::before{
 
-    width:60%;
-    height:120%;
-
+    top:-50%;
     left:10%;
 
-    top:-50%;
+    width:60%;
+    height:120%;
 }
 
 .cloud::after{
 
-    width:45%;
-    height:90%;
-
+    top:-35%;
     right:15%;
 
-    top:-35%;
+    width:45%;
+    height:90%;
 }
 
 .c1{
 
+    top:15%;
+
     width:240px;
     height:70px;
-
-    top:15%;
 
     animation:
         cloudMove 55s linear infinite;
@@ -219,10 +209,10 @@ td{
 
 .c2{
 
+    top:35%;
+
     width:180px;
     height:60px;
-
-    top:35%;
 
     animation:
         cloudMove 85s linear infinite;
@@ -230,29 +220,19 @@ td{
 
 .c3{
 
+    top:60%;
+
     width:300px;
     height:80px;
-
-    top:60%;
 
     animation:
         cloudMove 120s linear infinite;
 }
-@keyframes cloudMove{
 
-    from{
+/* ===============================
+   ESTRELLAS
+================================ */
 
-        transform:
-            translateX(-350px);
-    }
-
-    to{
-
-        transform:
-            translateX(calc(100vw + 400px));
-    }
-
-}
 .star{
 
     position:absolute;
@@ -261,51 +241,37 @@ td{
 
     font-size:20px;
 
-    opacity:0.4;
+    opacity:.4;
 
     animation:
         twinkle 3s infinite ease-in-out;
 }
-@keyframes twinkle{
 
-    0%{
-        opacity:0.2;
-        transform:scale(1);
-    }
+/* ===============================
+   MENSAJE INICIAL
+================================ */
 
-    50%{
-        opacity:0.8;
-        transform:scale(1.2);
-    }
-
-    100%{
-        opacity:0.2;
-        transform:scale(1);
-    }
-
-}
 .mensaje-baby{
 
     position:relative;
 
-    margin:30px auto;
-
-    padding:35px;
-
     max-width:1000px;
 
-    background:
-        rgba(255,255,255,0.35);
+    margin:30px auto;
+    padding:35px;
+
+    overflow:hidden;
+
+    color:#5e0030;
+
+    text-align:center;
 
     border-radius:25px;
 
     backdrop-filter:blur(8px);
 
-    text-align:center;
-
-    color:#5e0030;
-
-    overflow:hidden;
+    background:
+        rgba(255,255,255,.35);
 }
 
 .mensaje-baby h2{
@@ -323,18 +289,66 @@ td{
 
 .mensaje-baby p{
 
+    margin:30px 0;
+
     font-size:1.6rem;
 
     line-height:1.5;
-
-    margin:30px 0;
 }
 
 .mensaje-baby h3{
 
+    margin-bottom:0;
+
     font-size:2.8rem;
 
     font-style:italic;
+}
 
-    margin-bottom:0;
+/* ===============================
+   ANIMACIONES
+================================ */
+
+@keyframes cloudMove{
+
+    from{
+
+        transform:
+            translateX(-350px);
+    }
+
+    to{
+
+        transform:
+            translateX(
+                calc(100vw + 400px)
+            );
+    }
+}
+
+@keyframes twinkle{
+
+    0%{
+
+        opacity:.2;
+
+        transform:
+            scale(1);
+    }
+
+    50%{
+
+        opacity:.8;
+
+        transform:
+            scale(1.2);
+    }
+
+    100%{
+
+        opacity:.2;
+
+        transform:
+            scale(1);
+    }
 }
