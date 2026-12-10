@@ -92,7 +92,48 @@ body{
     </div>
 
 </div>
+<script src="https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js"></script>
+<script>
 
+const msalConfig = {
+    auth: {
+        clientId: "2fa56316-a65f-4340-8bea-738f11429d73"
+    }
+};
+
+const msalInstance =
+    new msal.PublicClientApplication(msalConfig);
+
+async function login(){
+
+    const loginResponse =
+        await msalInstance.loginPopup({
+            scopes:[
+                "Files.ReadWrite",
+                "User.Read"
+            ]
+        });
+
+    const tokenResponse =
+        await msalInstance.acquireTokenSilent({
+            account: loginResponse.account,
+            scopes:[
+                "Files.ReadWrite",
+                "User.Read"
+            ]
+        });
+
+    const accessToken =
+        tokenResponse.accessToken;
+
+    console.log(accessToken);
+
+    return accessToken;
+}
+
+login();
+
+</script>
 <script>
 
 // ACCESS TOKEN obtenido mediante MSAL
@@ -107,6 +148,7 @@ async function cargarCSV(){
 
     const url =
     `https://graph.microsoft.com/v1.0/me/drive/root:/${archivoCSV}:/content`;
+    
 
     const respuesta = await fetch(url,{
         headers:{
