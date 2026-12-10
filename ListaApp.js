@@ -1,82 +1,335 @@
-const API = "AKfycbyq9uI19A6tTh9qC9HbKyBzxnBuYF0r0M9Pd82BUX_FZyWubXL7w2LWMbP5xaFiGM9u"
-let APIUrl = "https://script.google.com/macros/s/"+API+"/exec";
-async function regalar(id){
+const API_ID = "AKfycbyq9uI19A6tTh9qC9HbKyBzxnBuYF0r0M9Pd82BUX_FZyWubXL7w2LWMbP5xaFiGM9u";
+const API_URL = `https://script.google.com/macros/s/${API_ID}/exec`;
 
-    if(!confirm(
-        "¿Deseas elegir este regalo?"
-    )){
-        return;
+/********************************************************
+ * CLIENTE
+ ********************************************************/
+
+function obtenerClienteId() {
+
+    let clienteId =
+        localStorage.getItem("clienteId");
+
+    if (!clienteId) {
+
+        clienteId =
+            crypto.randomUUID();
+
+        localStorage.setItem(
+            "clienteId",
+            clienteId
+        );
     }
 
-    await fetch(APIUrl,{
-        method:"POST",
-        body:JSON.stringify({
-            id:id,
-            estado:1
-        })
-    });
-
-    cargarRegalos();
+    return clienteId;
 }
 
+function fechaActual() {
+
+    return new Date()
+        .toISOString()
+        .split("T")[0];
+}
+
+/********************************************************
+ * API
+ ********************************************************/
+
+async function obtenerRegalos() {
+
+    const respuesta =
+        await fetch(API_URL);
+
+    if (!respuesta.ok) {
+
+        throw new Error(
+            "No fue posible obtener la lista"
+        );
+    }
+
+    return await respuesta.json();
+}
+
+async function actualizarEstado(
+    id,
+    accion
+) {
+
+    const respuesta =
+        await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                    "application/json"
+            },
+
+            body: JSON.stringify({
+
+                accion,
+
+                id,
+
+                cliente:
+                    obtenerClienteId()
+
+            })
+
+        });
+
+    if (!respuesta.ok) {
+
+        throw new Error(
+            "No fue posible actualizar el regalo"
+        );
+    }
+
+    return await respuesta.json();
+
+}
+
+/********************************************************
+ * REGLAS
+ ********************************************************/
+
+function puedeCancelar(item) {
+
+    if (item.estado != 1) {
+        return false;
+    }
+
+    if (
+        item.cliente !==
+        obtenerClienteId()
+    ) {
+        return false;
+    }
+
+    return (
+        item.fecha ===
+        fechaActual()
+    );
+}
+
+/********************************************************
+ * UI
+ ********************************************************/
+
+function crearBoton(item) {
+
+    const boton =
+        document.createElement(
+            "button"
+        );
+
+    if (puedeCancelar(item)) {
+
+        boton.className =
+            "btn-cancelar";
+
+        boton.textContent =
+            "❌ Cancelar";
+
+        boton.addEventListener(
+            "click",
+            async () => {
+
+                if (
+                    !confirm(
+                        "¿Deseas cancelar este regalo?"
+                    )
+                ) {
+                    return;
+                }
+
+                await actualizarEstado(
+                    item.id,
+                    "cancelar"
+                );
+
+                await cargarRegalos();
+            }
+        );
+
+        return boton;
+    }
+
+    if (item.estado == 1) {
+
+        boton.className =
+            "btn-ocupado";
+
+        boton.textContent =
+            "🚫 Ocupado";
+
+        boton.disabled = true;
+
+        return boton;
+    }
+
+    boton.className =
+        "btn-regalar";
+
+    boton.textContent =
+        "🎁 Regalar";
+
+    boton.addEventListener(
+        "click",
+        async () => {
+
+            if (
+                !confirm(
+                    "¿Deseas elegir este regalo?"
+                )
+            ) {
+                return;
+            }
+
+            await actualizarEstado(
+                item.id,
+                "reservar"
+            );
+
+            await cargarRegalos();
+        }
+    );
+
+    return boton;
+}
+
+function crearFila(item) {
+
+    const fila =
+        document.createElement(
+            "tr"
+        );
+
+    if (item.estado == 1) {
+
+        fila.classList.add(
+            "ocupado"
+        );
+    }
+
+    const tdEstado =
+        document.createElement(
+            "td"
+        );
+
+    const tdRegalo =
+        document.createElement(
+            "td"
+        );
+
+    tdEstado.appendChild(
+        crearBoton(item)
+    );
+
+    tdRegalo.textContent =
+        item.regalo;
+
+    if (item.estado == 1) {
+
+        tdRegalo.classList.add(
+            "regalo-ocupado"
+        );
+    }
+
+    fila.append(
+        tdEstado,
+        tdRegalo
+    );
+
+    return fila;
+}
+
+function renderizarTabla(
+    regalos
+) {
+
+    const tbody =
+        document.getElementById(
+            "tablaRegalos"
+        );
+
+    tbody.replaceChildren();
+
+    regalos.forEach(
+        regalo => {
+
+            tbody.appendChild(
+                crearFila(
+                    regalo
+                )
+            );
+
+        }
+    );
+
+}
+
+/********************************************************
+ * CARGA
+ ********************************************************/
 
 async function cargarRegalos() {
 
+    const tbody =
+        document.getElementById(
+            "tablaRegalos"
+        );
+
     try {
 
-        const respuesta = await fetch(APIUrl);
+        const regalos =
+            await obtenerRegalos();
 
-        const datos = await respuesta.json();
+        renderizarTabla(
+            regalos
+        );
+    }
 
-        let html = "";
-        datos.forEach(item => {
+    catch (error) {
 
-            const ocupado = item.estado == 1;
+        console.error(
+            error
+        );
 
-            html += `
-            <tr class="${ocupado ? 'ocupado' : ''}">
+        tbody.replaceChildren();
 
-                <td>
+        const fila =
+            document.createElement(
+                "tr"
+            );
 
-                    ${
-                        ocupado
-                        ? `<span class="estado-ocupado">✅ Ocupado</span>`
-                        : `<button
-                                class="btn-regalar"
-                                onclick="regalar(${item.id})">
-                                🎁 Regalar
-                        </button>`
-                    }
+        const celda =
+            document.createElement(
+                "td"
+            );
 
-                </td>
+        celda.colSpan = 2;
 
-                <td class="${ocupado ? 'regalo-ocupado' : ''}">
-                    ${item.regalo}
-                </td>
+        celda.textContent =
+            "Error cargando la lista";
 
-            </tr>
-            `;
-        });
+        fila.appendChild(
+            celda
+        );
 
-        document.getElementById(
-            "tablaRegalos"
-        ).innerHTML = html;
+        tbody.appendChild(
+            fila
+        );
 
     }
-    catch(error){
 
-        console.error(error);
-
-        document.getElementById(
-            "tablaRegalos"
-        ).innerHTML = `
-            <tr>
-                <td colspan="2">
-                    Error cargando la lista
-                </td>
-            </tr>
-        `;
-    }
 }
 
-cargarRegalos();
+/********************************************************
+ * INICIO
+ ********************************************************/
+
+document.addEventListener(
+    "DOMContentLoaded",
+    cargarRegalos
+);
