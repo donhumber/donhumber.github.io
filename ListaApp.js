@@ -1,11 +1,10 @@
-const API =
-"https://script.google.com/macros/s/TU_SCRIPT/exec";
-
+const API = "AKfycbyq9uI19A6tTh9qC9HbKyBzxnBuYF0r0M9Pd82BUX_FZyWubXL7w2LWMbP5xaFiGM9u"
+let APIUrl = "https://script.google.com/macros/s/"+API+"/exec";
 async function cargarRegalos() {
 
     try {
 
-        const respuesta = await fetch(API);
+        const respuesta = await fetch(APIUrl);
 
         const datos = await respuesta.json();
 
