@@ -1,6 +1,9 @@
 const API_ID = "AKfycbyq9uI19A6tTh9qC9HbKyBzxnBuYF0r0M9Pd82BUX_FZyWubXL7w2LWMbP5xaFiGM9u";
 const API_URL = `https://script.google.com/macros/s/${API_ID}/exec`;
 
+
+
+
 /********************************************************
  * CLIENTE
  ********************************************************/
@@ -333,3 +336,42 @@ document.addEventListener(
     "DOMContentLoaded",
     cargarRegalos
 );
+
+crearEstrellas();
+
+function crearEstrellas(){
+
+    const sky =
+        document.getElementById(
+            "stars"
+        );
+
+    for(let i=0;i<30;i++){
+
+        const star =
+            document.createElement(
+                "div"
+            );
+
+        star.className =
+            "star";
+
+        star.textContent =
+            "⭐";
+
+        star.style.left =
+            Math.random()*100 + "%";
+
+        star.style.top =
+            Math.random()*100 + "%";
+
+        star.style.animationDelay =
+            Math.random()*3 + "s";
+
+        sky.appendChild(
+            star
+        );
+
+    }
+
+}
