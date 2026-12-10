@@ -144,7 +144,7 @@ function crearBoton(item) {
             "btn-ocupado";
 
         boton.textContent =
-            "🚫 Ocupado";
+            "🚫 Reservado";
 
         boton.disabled = true;
 
