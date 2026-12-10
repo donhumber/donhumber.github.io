@@ -414,6 +414,9 @@ function crearEstrellas() {
    INICIO
 ======================================================= */
 
+crearEstrellas();
+
+cargarRegalos();
 document.addEventListener(
     "DOMContentLoaded",
     () => {
@@ -423,9 +426,6 @@ document.addEventListener(
                 "tablaRegalos"
             );
 
-        crearEstrellas();
-
-        cargarRegalos();
 
     }
 );

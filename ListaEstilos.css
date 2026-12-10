@@ -161,20 +161,25 @@ td{
 /* ===============================
    NUBES
 ================================ */
-
 .cloud{
 
     position:absolute;
 
-    background:white;
-
-    opacity:.45;
+    background:
+        rgba(255,255,255,.90);
 
     border-radius:100px;
 
-    filter:blur(2px);
-}
+    filter:
+        drop-shadow(
+            0 0 8px rgba(255,255,255,.7)
+        );
 
+    border:
+        2px solid rgba(255,255,255,.95);
+
+    opacity:.9;
+}
 .cloud::before,
 .cloud::after{
 
@@ -276,8 +281,6 @@ td{
     text-align:center;
 
     border-radius:25px;
-
-    backdrop-filter:blur(8px);
 
     background:
         rgba(255,255,255,.35);
