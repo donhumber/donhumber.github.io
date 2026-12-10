@@ -163,14 +163,24 @@ td{
 ================================ */
 .cloud{
 
-    background:white;
+    position:absolute;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #f2e3ea 100%
+        );
 
     border-radius:100px;
 
-    border:2px solid #ffd1e4;
+    border:2px solid #d9b8c8;
 
     box-shadow:
-        0 0 12px rgba(255,255,255,.8);
+        0 8px 15px rgba(0,0,0,.08),
+        0 0 20px rgba(255,255,255,.5);
+
+    opacity:.95;
 }
 .cloud::before,
 .cloud::after{
@@ -180,10 +190,13 @@ td{
     position:absolute;
 
     background:
-        rgba(255,255,255,.90);
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #f2e3ea 100%
+        );
 
-    border:
-        2px solid rgba(255,255,255,.95);
+    border:2px solid #d9b8c8;
 
     border-radius:50%;
 }
@@ -279,7 +292,7 @@ td{
     border-radius:25px;
 
     background:
-        rgba(255,255,255,.35);
+        rgba(255,255,255,.10);
 }
 
 .mensaje-baby h2{
